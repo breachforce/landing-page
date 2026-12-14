@@ -13,9 +13,14 @@
       <p class="hero-subtitle">
         A free, grassroots community of hackers, red teamers, defenders, and curious minds.
       </p>
-      <a href="https://breachforce.net/upcoming" class="cta-button">
-        Join Upcoming Meetup
-      </a>
+      <div class="hero-ctas">
+        <a href="https://breachforce.net/upcoming" class="cta-button">
+          Join Upcoming Meetup
+        </a>
+        <a href="https://ctf.breachforce.net" class="cta-button cta-button-secondary" target="_blank" rel="noopener">
+          Breach the Gate
+        </a>
+      </div>
     </div>
     <!-- The image now correctly has no overlay div -->
     <div class="image-content"></div>
@@ -106,6 +111,12 @@
     max-width: 500px;
   }
 
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
   .cta-button {
     display: inline-block;
     /* Correct accent color from the source */
@@ -117,12 +128,24 @@
     font-weight: 600;
     border: none;
     border-radius: 4px;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
     text-decoration: none;
   }
 
   .cta-button:hover {
     background-color: #7c3aed; /* Darker shade for hover */
+  }
+
+  .cta-button-secondary {
+    background-color: transparent;
+    color: #864af9;
+    border: 2px solid #864af9;
+    padding: calc(1rem - 2px) calc(2.5rem - 2px);
+  }
+
+  .cta-button-secondary:hover {
+    background-color: #864af9;
+    color: #ffffff;
   }
 
   /* Responsive styles for mobile */
@@ -138,6 +161,10 @@
       width: 100%;
       margin-top: 2rem;
       height: 300px;
+    }
+    .hero-ctas {
+      flex-direction: column;
+      align-items: center;
     }
   }
 </style>
